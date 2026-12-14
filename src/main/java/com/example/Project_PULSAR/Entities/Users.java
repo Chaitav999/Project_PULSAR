@@ -28,18 +28,18 @@ public class Users {
     private String email;
 
     @Column (name="password_hash")
-    private String passwordHash;
+    private String password;
 
     @Column (name="created_at", insertable=false, updatable=false)
     private Timestamp createdAt; //DEFAULT CURR_TIMESTAMP in mySQL
 
     public Users(){} //default constructor for JPA initialization
 
-    public Users(String firstName, String lastName, String email, String passwordHash){
+    public Users(String firstName, String lastName, String email, String password){
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
-        this.passwordHash = passwordHash;
+        this.password = password;
     }
 
     public String getFirstName(){
@@ -51,8 +51,8 @@ public class Users {
     public String getEmail(){
         return email;
     }
-    public String getPasswordHash(){
-        return passwordHash;
+    public String getPassword(){
+        return password;
     }
     public Timestamp getCreatedAt(){
         return createdAt;
@@ -70,8 +70,8 @@ public class Users {
     public void setEmail(String email){
         this.email = email;
     }
-    public void setPasswordHash(String passwordHash){
-        this.passwordHash = passwordHash;
+    public void setPassword(String password){
+        this.password = password;
     }
     
 }
