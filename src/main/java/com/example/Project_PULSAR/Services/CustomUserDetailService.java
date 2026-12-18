@@ -23,7 +23,7 @@ public class CustomUserDetailService implements UserDetailsService{
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
 
-        Optional<Users> opUser = userRepo.findByEmail(email);
+        Optional<Users> opUser = userRepo.findByEmail(email); // stores user, if nothing found then stores null
 
         if(opUser.isEmpty()){
             throw new UsernameNotFoundException("User not Found.");
